@@ -1,0 +1,19 @@
+routes:
+  - path: /users
+    target: http://localhost:4001
+    auth: true
+    rateLimit:
+      capacity: 100        # max burst
+      refillPerSec: 10      # sustained rate
+
+  - path: /orders
+    target: http://localhost:4002
+    auth: true
+    rateLimit:
+      capacity: 50
+      refillPerSec: 5
+
+  - path: /public
+    target: http://localhost:4003
+    auth: false
+    # no rateLimit key -> unlimited
