@@ -87,7 +87,7 @@ No JSON keys in GitHub secrets. Here's the flow:
    "this external token, for audience = my Workload Identity Pool Provider"
 3. STS validates signature/issuer, applies the provider's ATTRIBUTE MAPPING
    (google.subject = assertion.sub, attribute.repository = assertion.repository)
-   and ATTRIBUTE CONDITION (e.g. assertion.repository == "SamanPandey-in/tracebase")
+   and ATTRIBUTE CONDITION (e.g. assertion.repository == "samanx10/tracebase")
 4. STS returns a short-lived FEDERATED token for principal://.../subject/<sub>
 5a. Direct resource access: grant roles to principalSet://.../attribute.repository/OWNER/REPO, or
 5b. Impersonation: the federated principal has roles/iam.workloadIdentityUser on a deploy SA →
